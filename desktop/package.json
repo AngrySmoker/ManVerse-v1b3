@@ -1,0 +1,23 @@
+{
+  "name": "manverse-desktop",
+  "version": "2.0.3",
+  "private": true,
+  "author": "ahm4dd <ahmed.emad.edu@gmail.com>",
+  "description": "Local-first manga/manhwa reader with AniList sync and provider scraping.",
+  "homepage": "https://github.com/ahm4dd/ManVerse",
+  "type": "commonjs",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "MANVERSE_DEV=true bun launch.cjs",
+    "start": "bun launch.cjs",
+    "build": "bun ../scripts/desktop-build.ts"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

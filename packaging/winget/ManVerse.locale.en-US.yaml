@@ -1,0 +1,11 @@
+PackageIdentifier: Ahm4dd.ManVerse
+PackageVersion: __VERSION__
+PackageLocale: en-US
+Publisher: ahm4dd
+PublisherUrl: https://github.com/ahm4dd
+PackageName: ManVerse
+PackageUrl: https://github.com/ahm4dd/ManVerse
+License: Apache-2.0
+ShortDescription: Local-first manga/manhwa reader with AniList sync.
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

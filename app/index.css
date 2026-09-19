@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- THEME DEFINITIONS --- */
+
+/* 1. COSMIC (Default Dark) */
+.theme-cosmic {
+  --c-background: 15 15 18;        /* #0f0f12 */
+  --c-surface: 24 24 27;           /* #18181b */
+  --c-surface-highlight: 39 39 42; /* #27272a */
+  --c-primary: 99 102 241;         /* #6366f1 (Indigo) */
+  --c-primary-hover: 79 70 229;    /* #4f46e5 */
+  --c-on-primary: 255 255 255;     /* White text on Indigo */
+  --c-secondary: 161 161 170;      /* #a1a1aa */
+
+  --c-text-main: 244 244 245;      /* #f4f4f5 (Whiteish) */
+  --c-bg-contrast: 0 0 0;          /* Pure Black */
+
+  --c-text-secondary: 212 212 216; /* gray-300 */
+  --c-text-muted: 161 161 170;     /* gray-400 */
+  --c-text-faint: 113 113 122;     /* gray-500 */
+}
+
+/* 2. PAPER (Light Mode - Manga Style) */
+.theme-paper {
+  --c-background: 245 245 244;     /* #f5f5f4 (Stone 100) */
+  --c-surface: 255 255 255;        /* #ffffff */
+  --c-surface-highlight: 231 229 228; /* #e7e5e4 (Stone 200) */
+  --c-primary: 234 88 12;          /* #ea580c (Orange 600) */
+  --c-primary-hover: 194 65 12;    /* #c2410c */
+  --c-on-primary: 255 255 255;     /* White text on Orange */
+  --c-secondary: 87 83 78;         /* #57534e */
+
+  --c-text-main: 28 25 23;         /* #1c1917 (Stone 900 - replaces white) */
+  --c-bg-contrast: 255 255 255;    /* White (replaces black) */
+
+  --c-text-secondary: 68 64 60;    /* Stone 700 */
+  --c-text-muted: 120 113 108;     /* Stone 500 */
+  --c-text-faint: 168 162 158;     /* Stone 400 */
+}
+
+/* 3. CYBERPUNK (High Contrast Neon) */
+.theme-cyberpunk {
+  --c-background: 5 5 5;           /* #050505 */
+  --c-surface: 10 10 10;           /* #0a0a0a */
+  --c-surface-highlight: 30 30 30; /* #1e1e1e */
+  --c-primary: 0 255 159;          /* #00ff9f (Neon Green) */
+  --c-primary-hover: 0 200 120;
+  --c-on-primary: 0 0 0;           /* Black text on Neon Green */
+  --c-secondary: 229 229 229;
+
+  --c-text-main: 240 240 240;
+  --c-bg-contrast: 0 0 0;
+
+  --c-text-secondary: 212 212 216;
+  --c-text-muted: 115 115 115;
+  --c-text-faint: 80 80 80;
+}
+
+/* 4. LUXURY (Gold & Black) */
+.theme-luxury {
+  --c-background: 5 5 5;           /* Almost Black */
+  --c-surface: 20 20 20;           /* Dark Gray */
+  --c-surface-highlight: 40 40 40; /* Gray */
+  --c-primary: 212 175 55;         /* #d4af37 Gold */
+  --c-primary-hover: 240 210 100;  /* Lighter Gold */
+  --c-on-primary: 0 0 0;           /* Black text on Gold */
+  --c-secondary: 192 192 192;      /* Silver */
+
+  --c-text-main: 250 250 250;      /* White */
+  --c-bg-contrast: 0 0 0;          /* Pure Black */
+
+  --c-text-secondary: 210 210 210;
+  --c-text-muted: 130 130 130;
+  --c-text-faint: 90 90 90;
+}
+
+/* 5. LIQUID GLASS (iOS-inspired translucent palette) */
+.theme-liquid {
+  --c-background: 8 14 24;        /* Deep slate blue */
+  --c-surface: 20 34 52;          /* Frosted panel base */
+  --c-surface-highlight: 36 58 86;
+  --c-primary: 125 211 252;       /* Sky accent */
+  --c-primary-hover: 186 230 253;
+  --c-on-primary: 3 10 20;
+  --c-secondary: 191 219 254;
+
+  --c-text-main: 241 245 249;
+  --c-bg-contrast: 3 8 15;
+
+  --c-text-secondary: 203 213 225;
+  --c-text-muted: 148 163 184;
+  --c-text-faint: 100 116 139;
+  --glass-blur: 24px;
+  --glass-sheen-opacity: 0.32;
+}
+
+/* 6. OCEAN DEPTHS */
+.theme-ocean {
+  --c-background: 5 14 24;
+  --c-surface: 12 25 40;
+  --c-surface-highlight: 22 40 62;
+  --c-primary: 14 165 233;
+  --c-primary-hover: 56 189 248;
+  --c-on-primary: 2 16 32;
+  --c-secondary: 125 211 252;
+
+  --c-text-main: 239 246 255;
+  --c-bg-contrast: 2 8 16;
+
+  --c-text-secondary: 186 230 253;
+  --c-text-muted: 125 160 196;
+  --c-text-faint: 85 112 142;
+  --glass-blur: 22px;
+  --glass-sheen-opacity: 0.28;
+}
+
+/* 7. TECH INNOVATION */
+.theme-innovation {
+  --c-background: 4 8 12;
+  --c-surface: 14 24 34;
+  --c-surface-highlight: 24 40 56;
+  --c-primary: 34 211 238;
+  --c-primary-hover: 103 232 249;
+  --c-on-primary: 4 10 20;
+  --c-secondary: 148 163 184;
+
+  --c-text-main: 236 254 255;
+  --c-bg-contrast: 2 6 12;
+
+  --c-text-secondary: 186 230 253;
+  --c-text-muted: 148 163 184;
+  --c-text-faint: 100 116 139;
+  --glass-blur: 20px;
+  --glass-sheen-opacity: 0.26;
+}
+
+/* 8. MODERN MINIMALIST */
+.theme-minimal {
+  --c-background: 243 244 246;
+  --c-surface: 255 255 255;
+  --c-surface-highlight: 229 231 235;
+  --c-primary: 82 82 91;
+  --c-primary-hover: 63 63 70;
+  --c-on-primary: 255 255 255;
+  --c-secondary: 113 113 122;
+
+  --c-text-main: 17 24 39;
+  --c-bg-contrast: 255 255 255;
+
+  --c-text-secondary: 55 65 81;
+  --c-text-muted: 107 114 128;
+  --c-text-faint: 156 163 175;
+  --glass-blur: 12px;
+  --glass-sheen-opacity: 0.16;
+}
+
+/* 9. MIDNIGHT GALAXY */
+.theme-galaxy {
+  --c-background: 6 9 22;
+  --c-surface: 13 20 44;
+  --c-surface-highlight: 28 41 82;
+  --c-primary: 96 165 250;
+  --c-primary-hover: 147 197 253;
+  --c-on-primary: 8 12 28;
+  --c-secondary: 165 180 252;
+
+  --c-text-main: 238 242 255;
+  --c-bg-contrast: 4 6 14;
+
+  --c-text-secondary: 199 210 254;
+  --c-text-muted: 148 163 184;
+  --c-text-faint: 100 116 139;
+  --glass-blur: 20px;
+  --glass-sheen-opacity: 0.24;
+}
+
+/* 10. CUSTOM (Base values, overridden in runtime) */
+.theme-custom {
+  --c-background: 5 5 5;
+  --c-surface: 20 20 20;
+  --c-surface-highlight: 40 40 40;
+  --c-primary: 212 175 55;
+  --c-primary-hover: 240 210 100;
+  --c-on-primary: 0 0 0;
+  --c-secondary: 192 192 192;
+
+  --c-text-main: 250 250 250;
+  --c-bg-contrast: 0 0 0;
+
+  --c-text-secondary: 210 210 210;
+  --c-text-muted: 130 130 130;
+  --c-text-faint: 90 90 90;
+}
+
+html,
+body {
+  background-color: rgb(var(--c-background));
+}
+
+:root {
+  --app-height: 100vh;
+  --safe-top: env(safe-area-inset-top);
+  --safe-right: env(safe-area-inset-right);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+  --glass-blur: 20px;
+  --glass-sheen-opacity: 0.22;
+  --glass-stroke: rgb(var(--c-text-main) / 0.12);
+  --glass-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: 100dvh;
+  }
+}
+
+html,
+body,
+#root {
+  min-height: var(--app-height);
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: rgb(var(--c-text-main));
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+.app-canvas {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.app-canvas::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(55% 55% at 12% -5%, rgb(var(--c-primary) / 0.18), transparent 70%),
+    radial-gradient(65% 65% at 100% 0%, rgb(var(--c-secondary) / 0.14), transparent 74%),
+    radial-gradient(45% 45% at 50% 100%, rgb(var(--c-primary) / 0.08), transparent 72%);
+}
+
+.app-orb {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  z-index: 0;
+  filter: blur(3px);
+  opacity: 0.22;
+  animation: orbDrift 18s ease-in-out infinite;
+}
+
+.app-orb--one {
+  width: min(38vw, 420px);
+  height: min(38vw, 420px);
+  top: 10%;
+  left: -10%;
+  background: radial-gradient(circle at 28% 30%, rgb(var(--c-primary) / 0.55), transparent 70%);
+}
+
+.app-orb--two {
+  width: min(32vw, 360px);
+  height: min(32vw, 360px);
+  top: 54%;
+  right: -8%;
+  animation-delay: -6s;
+  background: radial-gradient(circle at 68% 32%, rgb(var(--c-secondary) / 0.45), transparent 72%);
+}
+
+.glass-surface {
+  position: relative;
+  border: 1px solid var(--glass-stroke);
+  background:
+    linear-gradient(145deg, rgb(var(--c-surface) / 0.9), rgb(var(--c-surface-highlight) / 0.64));
+  backdrop-filter: saturate(145%) blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-surface::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgb(var(--c-text-main) / calc(var(--glass-sheen-opacity) * 0.35)),
+    rgb(var(--c-primary) / var(--glass-sheen-opacity)) 42%,
+    transparent 70%
+  );
+  opacity: 0.55;
+}
+
+.glass-control {
+  border: 1px solid rgb(var(--c-text-main) / 0.12);
+  background: rgb(var(--c-surface) / 0.7);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.22);
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease,
+    transform 0.24s ease;
+}
+
+.glass-control:hover {
+  border-color: rgb(var(--c-text-main) / 0.22);
+  background: rgb(var(--c-surface-highlight) / 0.58);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.28);
+}
+
+.glass-control[data-active='true'] {
+  border-color: rgb(var(--c-primary) / 0.62);
+  background: linear-gradient(
+    140deg,
+    rgb(var(--c-primary) / 0.18),
+    rgb(var(--c-surface-highlight) / 0.72)
+  );
+  box-shadow:
+    0 0 0 1px rgb(var(--c-primary) / 0.2),
+    0 18px 34px rgb(var(--c-primary) / 0.16);
+}
+
+.glass-popover {
+  border: 1px solid rgb(var(--c-text-main) / 0.12);
+  background:
+    linear-gradient(160deg, rgb(var(--c-surface) / 0.94), rgb(var(--c-surface-highlight) / 0.78));
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.05));
+  box-shadow:
+    0 24px 42px rgb(0 0 0 / 0.42),
+    0 0 0 1px rgb(var(--c-text-main) / 0.06);
+}
+
+.glass-login-cta {
+  background: linear-gradient(120deg, rgb(var(--c-primary)), rgb(var(--c-primary-hover)));
+  color: rgb(var(--c-on-primary));
+  box-shadow:
+    0 14px 34px rgb(var(--c-primary) / 0.32),
+    0 0 0 1px rgb(var(--c-primary) / 0.2);
+}
+
+.glass-login-cta:hover {
+  filter: brightness(1.05);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgb(var(--c-primary)), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.26s ease;
+}
+
+.nav-link[data-active='true']::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+  65% {
+    transform: translate3d(-14px, 22px, 0) scale(0.96);
+  }
+}
+
+@keyframes menuScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes menuScaleOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+[data-radix-menu-content] {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+[data-radix-menu-content][data-state='open'] {
+  animation: menuScaleIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-radix-menu-content][data-state='closed'] {
+  animation: menuScaleOut 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .app-orb {
+    animation: none;
+  }
+
+  [data-radix-menu-content][data-state='open'],
+  [data-radix-menu-content][data-state='closed'] {
+    animation: none;
+  }
+}
+
+/* Custom Scrollbar - Themed */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-background));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-surface-highlight));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-primary) / 0.5);
+}
+
+/* Utilities */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.mask-gradient-b {
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.min-h-app {
+  min-height: var(--app-height);
+}

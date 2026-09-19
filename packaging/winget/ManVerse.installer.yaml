@@ -1,0 +1,9 @@
+PackageIdentifier: Ahm4dd.ManVerse
+PackageVersion: __VERSION__
+InstallerType: nullsoft
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/ahm4dd/ManVerse/releases/download/v__VERSION__/__SETUP_EXE__
+    InstallerSha256: __SHA256__
+ManifestType: installer
+ManifestVersion: 1.6.0

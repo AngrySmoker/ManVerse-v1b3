@@ -1,0 +1,83 @@
+name: Publish Linux Repos
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    env:
+      BUN_BUNDLE_VERSION: '1.3.5'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.5'
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Install build tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcrypt1 rpm
+
+      - name: Bundle Bun runtime
+        run: bun ./scripts/bundle-bun.ts
+
+      - name: Build desktop app (Linux)
+        run: bun run --cwd desktop build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          CI: 'true'
+
+      - name: Install repo tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev apt-utils createrepo-c gnupg
+
+      - name: Import signing key
+        run: |
+          if [ -z "${GPG_PRIVATE_KEY:-}" ]; then
+            echo "No GPG key provided; skipping import."
+            exit 0
+          fi
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.MANVERSE_GPG_PRIVATE_KEY }}
+
+      - name: Ensure repo folder
+        run: mkdir -p repo
+
+      - name: Publish package repos
+        env:
+          OUT_DIR: repo
+          DIST_DIR: desktop/dist
+          GPG_KEY_ID: ${{ secrets.MANVERSE_GPG_KEY_ID }}
+          GPG_PASSPHRASE: ${{ secrets.MANVERSE_GPG_PASSPHRASE }}
+        run: ./scripts/publish-linux-repos.sh
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: repo
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
